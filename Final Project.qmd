@@ -14,23 +14,23 @@ editor_options:
 
 ## Introduction
 
-Greenhouse gases (GHGs) are gas emissions that trap heat in the atmosphere by absorbing part of the infrared radiation emitted by the Earth. Typical greenhouse gases include carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), as well as various others. Increased GHG concentrations in the atmosphere lead to climate change, as trapped heat in the atmosphere increases global temperatures [@filonchyk2024].
+Greenhouse gases (GHGs) are gas emissions that trap heat in the atmosphere by absorbing part of the infrared radiation emitted by the Earth. Typical GHGs include carbon dioxide (CO~2~), methane (CH~4~), nitrous oxide (N~2~O), as well as various others. Increased GHG concentrations in the atmosphere lead to climate change, as trapped heat in the atmosphere increases global temperatures [@filonchyk2024].
 
-The major sources of greenhouse gas emissions are fossil fuel combustion, deforestation, and various human activities [@filonchyk2024]. However, lakes also contribute to the increased concentration of greenhouse gases in the atmosphere. Lakes make up 1.8% of land of Earth, yet they contribute about 5% of global greenhouse gas emissions. In recent years, scientific advances have been made to quantify these emissions and determine the mechanisms by which they occur [@wang2026].
+The major sources of GHG emissions are fossil fuel combustion, deforestation, and various human activities [@filonchyk2024]. However, lakes also contribute to the increased concentration of GHGs in the atmosphere. Lakes make up 1.8% of land on Earth, yet they contribute about 5% of global GHG emissions. In recent years, scientific advances have been made to quantify these emissions and determine the mechanisms by which they occur [@wang2026].
 
-In particular, lakes are major emitters of CO2 and CH4. Efforts have been made to quantify these emissions, but global data has been minimally studied. Therefore, a large dataset of global CO2 and CH4 lake emissions was compiled by a large group of researchers [@rabaey2026]. The purpose of this project was to analyze the dataset to determine any patterns in these greenhouse gas emissions.
+In particular, lakes are major emitters of CO~2~ and CH~4~. Efforts have been made to quantify these emissions, but global data has been minimally studied. Therefore, a large dataset of global CO~2~ and CH~4~ lake emissions was compiled by a large group of researchers [@rabaey2026]. The purpose of this project was to analyze the dataset to determine any visual trends in these GHG emissions.
 
 ## Methods
 
-The dataset was obtained from the Environmental Data Initiative data portal. It includes greenhouse gas profiles for 522 lakes across 38 different countries. There are 2,558 sampling events represented in this dataset, covering work from 45 published studies and 56 research groups [@rabaey2026]. It includes processed data with key information, as well as specific datasets about the lakes sampled, profiles, and additional temperature data.
+The dataset was obtained from the Environmental Data Initiative data portal. It includes GHG profiles for 522 lakes across 38 different countries. There are 2,558 sampling events represented in this dataset, covering work from 45 published studies and 56 research groups [@rabaey2026]. It includes processed data with key information, as well as specific datasets about the lakes sampled, profiles, and additional temperature data.
 
-All data analysis was done in R version 4.5.2 [@R-core]. To clean the dataset, the Dplyr package in RStudio was used. The dataset regarding the lakes was cleaned to only include the name of the lake and the country it is in, using the select function. Then, the cleaned data were joined to the main processed dataset, using the left_join function. This main dataset now included the lake sampled and all of its greenhouse gas emission data, as well as the country the lake is located in.
+All data analysis was done in R version 4.5.2 [@R-core]. To clean the dataset, the Dplyr package from Tidyverse in RStudio was used [@tidyverse]. The dataset regarding the lakes was cleaned to only include the name of the lake and the country it is in, using the select function. Then, the cleaned data were joined to the main processed dataset, using the left_join function. This main dataset now included the lake sampled and all of its GHG emission data, as well as the country the lake is located in.
 
-From there, emissions by country were analyzed. To do this, the select function was used to specifically pull out the necessary information (country and gas concentration). Then, NA values were dropped using the drop_na function. Data were grouped by country using the group_by function, and the mean gas concentration per country was then calculated with the summarize function. Ggplot was used to create bar graphs of both the CO2 and CH4 concentrations per country. The countries with the highest concentrations of each gas were isolated. Using ggplot again, concentration values per lake in these countries were plotted, and results were analyzed.
+From there, emissions by country were analyzed. To do this, the select function was used to specifically pull out the necessary information (country and gas concentration). Then, NA values were dropped using the drop_na function. Data were grouped by country using the group_by function, and the mean gas concentration per country was then calculated with the summarize function. Ggplot was used to create bar graphs of both the CO~2~ and CH~4~ concentrations per country. The countries with the highest concentrations of each gas were isolated. Using ggplot again, concentration values per lake in these countries were plotted, and results were visually analyzed.
 
 ## Results
 
-To begin, mean carbon dioxide emissions, in umol/L, per country were plotted. Cameroon had the highest mean CO2 emission value (@fig-co2-country). To further analyze Cameroon's carbon dioxide emissions, the mean emission value per lake was plotted. Both lakes had large emission values, but Lake Nyos had a greater mean emission value (@fig-cameroon).
+To begin, mean carbon dioxide emissions, in umol/L, per country were plotted. Cameroon had the highest mean CO~2~ emission value (@fig-co2-country). To further analyze Cameroon's carbon dioxide emissions, the mean emission value per lake was plotted. Both lakes had large emission values, but Lake Nyos had a greater mean emission value (@fig-cameroon).
 
 ```{r}
 #| include: false
@@ -158,17 +158,21 @@ ggplot(lakes_philippines, aes(LakeName, mean_ch4)) +
 
 For carbon dioxide, both Lake Nyos and Lake Monoun in Cameroon had extremely high emission values. This can be explained by their historic backgrounds. In the 1980s, both lakes experienced gas explosions, with Lake Monoun's explosion killing 37 people and Lake Nyos' killing 1,746 [@tanyileke2019]. This dataset includes emission values in the 1980s, which is why the carbon dioxide emission values are so high for these two lakes.
 
-As for methane emissions, Lake Untersee in Antarctica had the greatest values. This can be explained by the lake's microbial content. Within the water, various microbes undergo methanogenesis, which is the process of making methane. Specifically, microbes that dwell in the anoxic layer, or bottom, of the lake produce methane as a byproduct of their ATP synthesis due to the low concentration of dissolved oxygen [@wand2006].
+As for methane emissions, Lake Untersee in Antarctica had the greatest values. This can be explained by the lake's microbial content. Within the water, various microbes undergo methanogenesis, which is the process of making methane. Specifically, microbes that dwell in the anoxic, or bottom, layer of the lake produce methane as a byproduct of their ATP synthesis due to the low concentration of dissolved oxygen [@wand2006].
 
 The second greatest methane emission values came from the Philippines, specifically from Lake Calibato and Lake Pandin. The reasoning behind these large methane emissions is similar to that of Lake Untersee. Lakes Calibato and Pandin have methane-producing bacteria living at the bottom [@mendoza-pascual2021].
 
 ## Conclusion
 
-In conclusion, greenhouse gases are a major contributor to climate change. In particular, lakes produce 5% of global greenhouse gas emissions, specifically methane and carbon dioxide. Through analysis of an Environmental Data Initiative dataset on greenhouse gas profiles for 522 lakes, carbon dioxide and methane emissions from lakes can be studied.
+In conclusion, GHGs are a major contributor to climate change. In particular, lakes produce 5% of global GHG emissions, specifically methane and carbon dioxide. Through analysis of an Environmental Data Initiative dataset on GHG profiles for 522 lakes, carbon dioxide and methane emissions from lakes can be studied.
 
 Using visual trends, it was found that Cameroon had the greatest carbon dioxide emission values from lakes. Upon further analysis, lakes Nyos and Monoun were the major contributors of carbon dioxide, due to their historic gas explosions. As for methane, Antarctica and the Philippines had the greatest emission values. In Antarctica, Lake Untersee produced the most carbon dioxide, due to methane-producing bacteria in the anoxic layer. This reasoning applies to lakes Calibato and Pandin in the Philippines as well, as methanogenesis from bacteria contributed to their high carbon dioxide emission values.
 
-By studying greenhouse gas emissions from lakes, policies can be put into place to manage these emissions. Specifically, degassing with pipes is a common mechanism used to manage greenhouse gas emissions, and was used in lakes Nyos and Monoun after their gas explosions [@tanyileke2019a]. By managing lake greenhouse gas emissions, the effects of climate change can potentially be minimized, leading to a safer environment.
+By studying GHG emissions from lakes, policies can be put into place to manage these emissions. Specifically, degassing with pipes is a common mechanism used to manage GHG emissions, and was used in lakes Nyos and Monoun after their gas explosions [@tanyileke2019a]. By managing lake GHG emissions, the effects of climate change can potentially be minimized, leading to a safer environment.
+
+## Supplemental Link
+
+Code was saved using GitHub: <https://github.com/cn827/FinalProject>
 
 ```         
 ```
